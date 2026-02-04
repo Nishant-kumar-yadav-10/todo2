@@ -5,14 +5,24 @@ function App() {
   const [todoList,settodoList]=useState([])
   const addTodoitem=()=>{
     const item={
-      id:0,
+      id:todoList.length+1,
       text:input,
       completed:false,
     }
-    settodoList(item)
+    settodoList(prev=>[...prev,item])
     setInput("")
 
   }
+   const toggleCompleted=(id)=>{ settodoList(todoList.map(t=>{
+    if(t.id==id){
+      return {...t,completed:!t.completed}
+    }
+    else{
+      return t
+    }
+   })) } 
+
+   const deleteTodo=(id)=>{settodoList(todoList.filter(t=>t.id!==id))}
   
 
   return (
@@ -21,10 +31,10 @@ function App() {
       <button onClick={()=>addTodoitem()}>Add</button>
       <ul>
         {
-          todoList.map(t=><li>
-            <input type="checkbox"/>
-            <span>{t.text}</span>
-            <button>Delete</button>
+          todoList.map(t=><li key={t.id}>
+            <input type="checkbox" checked={t.completed} onChange={()=>toggleCompleted(t.id)}/>
+            <span className={t.completed?'strikethrough':""}>{t.text}</span>
+            <button onClick={()=>deleteTodo(t.id)}>Delete</button>
           </li>)
         }
       </ul>
